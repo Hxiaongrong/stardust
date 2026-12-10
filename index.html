@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04060d" />
+    <title>星尘逃亡 · 打字追迹 | STARDUST ESCAPE</title>
+    <meta name="description" content="在近未来新伊甸星环都市展开一场打字驱动的环城追逐。选择追迹者或流光，以准确、连续的高速输入升档载具，在文本耗尽前改写结局。" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="app">
+        <!-- ================= 主菜单 ================= -->
+        <section id="menu-screen" class="screen menu-screen">
+            <canvas id="menu-canvas" aria-hidden="true"></canvas>
+            <div class="menu-grain" aria-hidden="true"></div>
+            <div class="menu-vignette" aria-hidden="true"></div>
+
+            <header class="menu-header">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                    </span>
+                    <span class="brand-copy">
+                        <strong>STARDUST <em>ESCAPE</em></strong>
+                        <small>星尘逃亡 · 打字追迹</small>
+                    </span>
+                </div>
+                <div class="menu-meta">
+                    <span class="meta-live"><i></i> NEW EDEN / RING 07</span>
+                    <span class="meta-time" id="menu-clock">23:47:09</span>
+                    <button id="menu-sound" class="text-btn" type="button" aria-label="切换音效">SND ON</button>
+                </div>
+            </header>
+
+            <main class="menu-layout">
+                <section class="menu-hero">
+                    <div class="hero-kicker">
+                        <span>INCIDENT 07-23</span>
+                        <i></i>
+                        <span>CENTRAL TOWER BREACH</span>
+                    </div>
+                    <h1>
+                        <span class="hero-line">星尘<span class="hero-thin">失窃</span></span>
+                        <span class="hero-line hero-line--accent">环城封锁</span>
+                    </h1>
+                    <p class="hero-lede">
+                        新伊甸的心脏被一枚看不见的钥匙打开。中央塔失去「星尘核心」，
+                        整座星环都市正在一格一格地断电。选择你的身份，沿环城高架开始追迹。
+                    </p>
+
+                    <div class="role-select" role="group" aria-label="选择身份">
+                        <button class="role-card is-selected" type="button" data-role="chaser" aria-pressed="true">
+                            <span class="role-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none">
+                                    <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1.5"/>
+                                    <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M32 6v13M32 45v13M6 32h13M45 32h13" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="m43 21 8-8M21 43l-8 8" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </span>
+                            <span class="role-body">
+                                <span class="role-en">CHASER / 追迹方</span>
+                                <strong>追迹者</strong>
+                                <small>都市防卫局 · 环城特勤</small>
+                            </span>
+                            <span class="role-goal">在文本耗尽前追上目标</span>
+                            <span class="role-check" aria-hidden="true"></span>
+                        </button>
+
+                        <button class="role-card" type="button" data-role="runner" aria-pressed="false">
+                            <span class="role-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none">
+                                    <path d="M32 7 52 25 32 57 12 25 32 7Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M32 17 42 27 32 44 22 27 32 17Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M18 25h28" stroke="currentColor" stroke-width="1.1"/>
+                                </svg>
+                            </span>
+                            <span class="role-body">
+                                <span class="role-en">RUNNER / 逃亡方</span>
+                                <strong>流光</strong>
+                                <small>无籍黑客 · 星尘携带者</small>
+                            </span>
+                            <span class="role-goal">完成全文并抵达地下传输点</span>
+                            <span class="role-check" aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <article class="role-brief">
+                        <div class="brief-head">
+                            <span id="role-brief-tag">MISSION BRIEF / 追迹者</span>
+                            <i></i>
+                            <span class="brief-live">LIVE FEED</span>
+                        </div>
+                        <p id="role-brief-text"></p>
+                        <ul id="role-tips" class="brief-tips"></ul>
+                    </article>
+                </section>
+
+                <aside class="deploy-panel">
+                    <header class="panel-head">
+                        <span><i></i> DEPLOYMENT</span>
+                        <span>终端 / 07</span>
+                    </header>
+
+                    <section class="config-section">
+                        <div class="section-head">
+                            <span class="section-no">01</span>
+                            <h2>同步文本</h2>
+                            <small>ARTICLE</small>
+                        </div>
+                        <div id="article-list" class="article-list" role="listbox" aria-label="选择同步文本"></div>
+                    </section>
+
+                    <section class="config-section">
+                        <div class="section-head">
+                            <span class="section-no">02</span>
+                            <h2>载具调校</h2>
+                            <small>DRIVE TIER</small>
+                        </div>
+                        <div class="tier-block">
+                            <div class="tier-label"><span>你的载具等级</span><b id="player-tier-readout">II / RACER</b></div>
+                            <div class="tier-options" role="group" aria-label="你的载具等级">
+                                <button type="button" class="tier-btn" data-tier-group="player" data-tier="1"><b>I</b><span>标准级</span><small>推进 0.92×</small></button>
+                                <button type="button" class="tier-btn is-selected" data-tier-group="player" data-tier="2"><b>II</b><span>竞速级</span><small>推进 1.00×</small></button>
+                                <button type="button" class="tier-btn" data-tier-group="player" data-tier="3"><b>III</b><span>原型级</span><small>推进 1.12×</small></button>
+                            </div>
+                        </div>
+                        <div class="tier-block">
+                            <div class="tier-label"><span>对手载具等级</span><b id="rival-tier-readout">II / RACER</b></div>
+                            <div class="tier-options" role="group" aria-label="对手载具等级">
+                                <button type="button" class="tier-btn" data-tier-group="rival" data-tier="1"><b>I</b><span>标准级</span><small>巡航 4.8 m/s</small></button>
+                                <button type="button" class="tier-btn is-selected" data-tier-group="rival" data-tier="2"><b>II</b><span>竞速级</span><small>巡航 6.8 m/s</small></button>
+                                <button type="button" class="tier-btn" data-tier-group="rival" data-tier="3"><b>III</b><span>原型级</span><small>巡航 8.8 m/s</small></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="deploy-summary" id="deploy-summary"></div>
+
+                    <button id="start-btn" class="start-btn" type="button">
+                        <span class="start-main">接入环城高架</span>
+                        <span class="start-sub">ENGAGE CHASE PROTOCOL</span>
+                        <i aria-hidden="true">→</i>
+                    </button>
+
+                    <div class="controls-note">
+                        <span><kbd>A–Z</kbd> 键入高亮字符</span>
+                        <span><kbd>↻</kbd> 重打正确字符</span>
+                        <span><kbd>ESC</kbd> 暂停</span>
+                    </div>
+                </aside>
+            </main>
+
+            <footer class="menu-footer">
+                <span>STARDUST ESCAPE // TYPING INCURSION</span>
+                <span>键盘实时输入 · 无需联网 · 本地运行</span>
+                <span>语音链路 / DISCONNECTED</span>
+            </footer>
+        </section>
+
+        <!-- ================= 游戏画面 ================= -->
+        <section id="game-screen" class="screen game-screen is-hidden" aria-label="游戏画面">
+            <canvas id="arena-canvas" aria-hidden="true"></canvas>
+            <div class="game-vignette" aria-hidden="true"></div>
+            <div class="scanlines" aria-hidden="true"></div>
+
+            <div id="game-hud" class="game-hud">
+                <div class="hud-topline">
+                    <div class="mission-chip">
+                        <span class="mission-no" id="mission-no">SYNC 01</span>
+                        <span id="mission-title">幽灵信号</span>
+                    </div>
+                    <div class="hud-status">
+                        <span class="sync-live"><i></i> SYNC ACTIVE</span>
+                        <b id="game-timer">00:00</b>
+                    </div>
+                    <div class="hud-tools">
+                        <button id="game-pause" class="hud-tool" type="button" aria-label="暂停游戏">Ⅱ</button>
+                        <button id="game-sound" class="hud-tool" type="button" aria-label="切换音效">SND</button>
+                    </div>
+                </div>
+
+                <div class="racer-row">
+                    <div class="racer-card racer-card--you">
+                        <span class="racer-flag">YOU</span>
+                        <div class="racer-copy">
+                            <strong id="self-role-name">追迹者</strong>
+                            <small id="self-role-code">TRACER</small>
+                        </div>
+                        <div class="racer-speed"><b id="self-speed">0</b><span>m/s</span></div>
+                    </div>
+
+                    <div class="gap-panel" id="gap-panel">
+                        <span class="gap-caption" id="gap-caption">目标距离</span>
+                        <div class="gap-number"><b id="gap-value">190</b><i>m</i></div>
+                        <div class="gap-track"><i id="gap-fill"></i><em id="gap-marker"></em></div>
+                        <small id="gap-hint">保持同步以缩短间距</small>
+                    </div>
+
+                    <div class="racer-card racer-card--rival">
+                        <div class="racer-speed"><b id="rival-speed">0</b><span>m/s</span></div>
+                        <div class="racer-copy">
+                            <strong id="rival-role-name">流光</strong>
+                            <small id="rival-role-code">LIUGUANG</small>
+                        </div>
+                        <span class="racer-flag">AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="countdown-layer" class="countdown-layer is-hidden" aria-live="assertive">
+                <div class="countdown-ring"></div>
+                <span class="countdown-kicker">SYNC LINK // ESTABLISHING</span>
+                <strong id="countdown-value">3</strong>
+                <p id="countdown-sub">环城高架 · 信号锁定</p>
+            </div>
+
+            <div id="shift-toast" class="shift-toast" aria-live="polite">
+                <span id="shift-code">GLIDE SHIFT</span>
+                <strong id="shift-label">光影滑板</strong>
+            </div>
+
+            <section class="typing-console" id="typing-console" aria-label="打字输入区">
+                <span class="console-cut console-cut--tl" aria-hidden="true"></span>
+                <span class="console-cut console-cut--br" aria-hidden="true"></span>
+
+                <header class="typing-head">
+                    <div class="gear-cluster">
+                        <span class="micro-label">DRIVE STATE</span>
+                        <div class="gear-title">
+                            <b id="gear-label">徒步追迹</b>
+                            <em id="gear-code">TRACE</em>
+                        </div>
+                        <div class="gear-pips" id="gear-pips" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="gear-meter"><span id="gear-fill"></span></div>
+                    </div>
+
+                    <div class="run-metrics">
+                        <div class="metric"><span>WPM</span><b id="stat-wpm">0</b></div>
+                        <div class="metric"><span>ACC</span><b id="stat-acc">100</b><small>%</small></div>
+                        <div class="metric"><span>COMBO</span><b id="stat-combo">0</b></div>
+                        <div class="metric"><span>CPS</span><b id="stat-cps">0.0</b></div>
+                    </div>
+
+                    <div class="text-progress">
+                        <div class="progress-label"><span id="progress-label">同步 0%</span><b id="char-count">0 / 0</b></div>
+                        <div class="progress-bar"><i id="progress-fill"></i></div>
+                    </div>
+                </header>
+
+                <div id="error-banner" class="error-banner" role="alert">
+                    <span class="error-tag">SYNC BREAK</span>
+                    <span id="error-copy">输入错误，直接重打正确字母</span>
+                    <span class="error-key">↻</span>
+                </div>
+
+                <div class="typing-viewport" id="typing-viewport">
+                    <div id="typing-text" class="typing-text" aria-live="polite"></div>
+                </div>
+
+                <footer class="typing-foot">
+                    <div class="typing-hint">
+                        <kbd>TYPE</kbd> 连续准确输入自动升档
+                        <span class="hint-sep"></span>
+                        <kbd>↻</kbd> 重打正确字母
+                        <span class="hint-sep"></span>
+                        <kbd>ESC</kbd> 暂停
+                    </div>
+                    <div class="error-count">ERR <b id="stat-errors">0</b></div>
+                </footer>
+            </section>
+
+            <div id="pause-layer" class="overlay-layer is-hidden">
+                <div class="overlay-card pause-card">
+                    <span class="overlay-kicker">LINK SUSPENDED / 链路暂停</span>
+                    <h2>环城时间已冻结</h2>
+                    <p>你的同步节奏与对手的巡航都已暂停。准备好后重新接入。</p>
+                    <div class="overlay-actions">
+                        <button id="resume-btn" class="action-btn action-btn--primary" type="button">继续追迹 <span>→</span></button>
+                        <button id="pause-restart-btn" class="action-btn" type="button">重新开始</button>
+                        <button id="pause-menu-btn" class="action-btn action-btn--ghost" type="button">返回终端</button>
+                    </div>
+                    <small class="overlay-foot">ESC 继续</small>
+                </div>
+            </div>
+
+            <div id="result-layer" class="overlay-layer is-hidden">
+                <div class="overlay-card result-card" id="result-card">
+                    <div class="result-scan" aria-hidden="true"></div>
+                    <span class="overlay-kicker" id="result-kicker">MISSION COMPLETE</span>
+                    <h2 id="result-title">追迹成功</h2>
+                    <p id="result-copy" class="result-copy"></p>
+                    <div class="result-stats" id="result-stats"></div>
+                    <p class="result-quote" id="result-quote"></p>
+                    <div class="overlay-actions">
+                        <button id="retry-btn" class="action-btn action-btn--primary" type="button">再次追迹 <span>↻</span></button>
+                        <button id="result-menu-btn" class="action-btn action-btn--ghost" type="button">返回终端</button>
+                    </div>
+                    <small class="overlay-foot">ENTER 再次追迹 · ESC 返回终端</small>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <noscript>
+        <div class="noscript">本游戏需要启用 JavaScript。</div>
+    </noscript>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
